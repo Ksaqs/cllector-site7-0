@@ -1,0 +1,203 @@
+/* Общие стили */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+    color: #1a1a1a;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Декоративные узоры по бокам */
+body::before, body::after {
+    content: "❧ ❦ ❧ ❦ ❧ ❦";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    font-size: 2.5rem;
+    color: #cbd5e0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+body::before { left: 10px; }
+body::after { right: 10px; }
+
+/* ОГРОМНЫЙ фоновый крутящийся предмет */
+.bg-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 55rem; /* ЕЩЕ БОЛЬШЕ */
+    opacity: 0.35; /* Сделано ярче примерно на 45% относительно предыдущего значения */
+    filter: saturate(1.5) brightness(1.2); /* Дополнительная яркость и насыщенность */
+    z-index: 2;
+    animation: rotate 40s linear infinite;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Шапка */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 2.5rem 1rem;
+    text-align: center;
+    position: relative;
+    z-index: 20;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+header h1 {
+    margin: 0 0 1.5rem 0;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Навигация */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-button {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 28px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.nav-button:hover {
+    background-color: #2980b9;
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* СИЛЬНО ПРОЗРАЧНЫЙ основной контент */
+main {
+    max-width: 1000px;
+    margin: 5rem auto;
+    padding: 3rem;
+    /* Эффект экстремальной прозрачности */
+    background: rgba(255, 255, 255, 0.25); /* ВСЕГО 25% БЕЛОГО */
+    backdrop-filter: blur(5px); /* Легкое размытие для стиля */
+    -webkit-backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 10;
+}
+
+section {
+    padding: 0;
+}
+
+h2 {
+    color: #1a252f;
+    border-bottom: 4px solid #3498db;
+    padding-bottom: 20px;
+    margin-bottom: 2.5rem;
+    font-size: 2.2rem;
+}
+
+h3 {
+    color: #2980b9;
+    margin-top: 3rem;
+    font-size: 1.6rem;
+}
+
+p, li {
+    font-size: 1.15rem;
+    font-weight: 500; /* Немного жирнее, чтобы читалось на прозрачном фоне */
+    text-shadow: 0 0 10px rgba(255,255,255,0.8); /* Тень для текста, чтобы он не терялся */
+}
+
+/* Секция ссылок */
+.market-links {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    border-left: 8px solid #e67e22;
+}
+
+.market-links a {
+    color: #e67e22;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-shadow: none;
+}
+
+/* Футер */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 4rem 1rem;
+    margin-top: 6rem;
+    position: relative;
+    z-index: 20;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .bg-animation { font-size: 35rem; }
+}
+
+@media (max-width: 600px) {
+    .bg-animation { font-size: 20rem; }
+    main { margin: 2rem 1rem; padding: 1.5rem; }
+    h2 { font-size: 1.6rem; }
+}
+
+/* Стили для галереи изображений */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 2rem 0;
+}
+
+.gallery-item {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
